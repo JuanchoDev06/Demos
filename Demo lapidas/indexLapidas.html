@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorial - Mateo López</title>
+  <link rel="stylesheet" href="lapidas.css">
+
+  <!-- Fuente amigable y cálida -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  </head>
+    <body>
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="fantasmas.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <div id="overlay" class="fade-in">
+    <img src="despedida_2png.png" alt="Persona despidiéndose">
+    <h2>Bienvenido al memorial de Mateo López</h2>
+    <p>Un espacio para recordar y honrar su vida</p>
+    <button id="enterBtn">Ingresar</button>
+  </div>
+
+  <header id="top" class="fade-in">
+    <img src="foto encabezado.png" alt="Foto de Mateo López">
+    <h1>En memoria de Mateo López</h1>
+    <p><strong>♠ 01/01/2004</strong> - <strong>01/01/2030 ♥</strong></p>
+    <p>“Tu vida fue un regalo, tu recuerdo será siempre un tesoro.”</p>
+  </header>
+
+  <nav class="fade-in">
+    <a href="#biografia">Biografía</a>
+    <a href="#familia">Familia</a>
+    <a href="#detalles">Detalles</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#videos">Videos</a>
+    <a href="#linea-de-vida">Linea de vida</a>
+    <a href="#dedicatorias">Dedicatorias</a>
+  </nav>
+
+  <section id="biografia" class="fade-in">
+    <h2>Biografía</h2>
+    <p>
+      Mateo López fue un ser profundamente querido, recordado por su alegría, nobleza y el cariño que entregaba a todos los que lo rodeaban. 
+      Desde muy joven destacó por su generosidad y por la forma en que iluminaba con su sonrisa cualquier lugar al que llegaba. 
+      Sus valores, su bondad y la manera sincera en que compartía su tiempo y amor dejaron huellas imborrables en la vida de familiares, amigos y quienes tuvieron el privilegio de conocerlo. 
+      Su memoria permanece viva en cada recuerdo, en cada gesto y en la inspiración que nos dejó para vivir con amor, gratitud y esperanza.
+    </p>
+  </section>
+
+  <section id="familia" class="fade-in">
+    <h2>Familia</h2>
+    <p>
+      Esposo dedicado de María Fernández, con quien compartió una vida llena de amor, complicidad y sueños construidos en conjunto. 
+      Padre ejemplar que siempre entregó lo mejor de sí para guiar, apoyar y brindar un hogar lleno de valores y ternura. 
+      Hijo amoroso y hermano incondicional, Mateo supo mantener un lazo fuerte con su familia, siendo siempre fuente de unión y fortaleza. 
+      Su presencia dejó una huella imborrable en el corazón de sus seres queridos, quienes lo recordarán como el pilar que iluminó con cariño y sabiduría cada etapa de sus vidas.
+    </p>
+  </section>
+
+  <section id="detalles" class="fade-in">
+    <h2>Detalles</h2>
+    <p><strong>Funeraria:</strong> Los Olivos</p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.8643015730955!2d-75.572000!3d6.259000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4429ab12cd345f%3A0x9876543210abcdef!2sFuneraria%20Los%20Olivos%20Medell%C3%ADn!5e0!3m2!1ses!2sco!4v1696001234567!5m2!1ses!2sco"
+      width="100%" height="250" style="border:0; border-radius:12px; margin: 0.5rem 0;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p><a href="https://waze.com/ul?ll=6.2590,-75.5705&navigate=yes" target="_blank">Abrir en Waze 🚗</a></p>
+    <p><strong>Cementerio:</strong> Campos de Paz</p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.186543210987!2d-75.590450!3d6.205030!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44290abcdef123%3A0x1234567890abcdef!2sCementerio%20Campos%20de%20Paz!5e0!3m2!1ses!2sco!4v1696001234568!5m2!1ses!2sco"
+      width="100%" height="250" style="border:0; border-radius:12px; margin: 0.5rem 0;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p><a href="https://waze.com/ul?ll=6.20503,-75.59045&navigate=yes" target="_blank">Abrir en Waze 🚗</a></p>
+    <p><strong>Ceremonia:</strong> 05/01/2030 - 3:00 PM</p>
+  </section>
+
+  <section id="fotos" class="fade-in">
+    <h2>Álbum de Recuerdos</h2>
+    <div class="gallery">
+      <img src="fotorecuerdo1.png" alt="Foto memorable 1" onclick="abrirModal('fotorecuerdo1.png','Un día lleno de risas en familia')">
+      <img src="fotorecuerdo2.png" alt="Foto memorable 1" onclick="abrirModal('fotorecuerdo2.png','Un día lleno de risas en familia')">
+      <img src="fotorecuerdo3.png" alt="Foto memorable 1" onclick="abrirModal('fotorecuerdo3.png','Un día lleno de risas en familia')">
+      <img src="fotorecuerdo4.png" alt="Foto memorable 1" onclick="abrirModal('fotorecuerdo4.png','Un día lleno de risas en familia')">
+      <img src="fotorecuerdo5.png" alt="Foto memorable 2" onclick="abrirModal('fotorecuerdo5.png','Un viaje especial que siempre recordaremos')">
+      <img src="fotorecuerdo6.png" alt="Foto memorable 3" onclick="abrirModal('fotorecuerdo6.png','Un instante de felicidad auténtica')">
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <span class="cerrar" onclick="cerrarModal()">&times;</span>
+    <img class="modal-contenido" id="modal-img">
+    <div id="modal-caption" class="caption"></div>
+  </div>
+
+  <section id="videos" class="fade-in">
+    <h2>Videos conmemorativos</h2>
+    <div class="gallery">
+      <video controls>
+        <source src="video.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </div>
+  </section>
+
+  <section id="linea-de-vida" class="fade-in">
+    <h2>Línea de Vida</h2>
+    <div class="timeline">
+      <div class="evento left">
+        <div class="content">
+          <h3>1990</h3>
+          <p>Nacimiento en Medellín, rodeado de amor familiar.</p>
+        </div>
+      </div>
+      <div class="evento right">
+        <div class="content">
+          <h3>2008</h3>
+          <p>Graduación del colegio, recordado por su alegría y compañerismo.</p>
+        </div>
+      </div>
+      <div class="evento left">
+        <div class="content">
+          <h3>2015</h3>
+          <p>Se convierte en padre, un rol que marcó su vida con amor infinito.</p>
+        </div>
+      </div>
+      <div class="evento right">
+        <div class="content">
+          <h3>2030</h3>
+          <p>Su legado permanece vivo en cada recuerdo y enseñanza compartida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="dedicatorias" class="fade-in">
+    <h2>Dedicatorias</h2>
+    <div class="mensajes-container">
+      <div class="mensaje">
+        <p>"Me llevo tus recuerdos en el corazón y dejo los míos contigo, para que siempre nos acompañen."</p>
+        <span>- Juan Manuel</span>
+      </div>
+      <div class="mensaje">
+        <p>"Tu luz nunca se apagará, siempre nos guiará en los momentos difíciles."</p>
+        <span>- Ana María</span>
+      </div>
+      <div class="mensaje">
+        <p>"Gracias por cada instante compartido, por cada sonrisa y enseñanza."</p>
+        <span>- Familia Gómez</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-in">
+    <p>♠ Con cariño, tu familia y amigos ♥</p>
+  </footer>
+
+  <div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="">
+  </div>
+
+  <!-- Flecha volver arriba -->
+  <button id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑</button>
+
+  <script src="lapidas.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,598 @@
+Genera una foto estilo Polaroid mezclando la imágen enviada como referencia.
+Mantén el rostro exactamente como en la imágen de referencia, sin distorsiones. la persona debe aparecer de la cintura para arriba, mirando a la cámara. Agrega interacción natural, como un solo brazo levantado en forma de despedida, para que parezca cercana la despedida, necesito que esa mano se vea consistente a la persona en la imagen, real. Ecualiza la iluminación, temperatura de color, brillo y contraste para una apariencia coherente, como si estuvieran en el mismo ambiente. Ajusta el ángulo y la perspectiva para que parezca una única foto. El fondo debe ser un jardín soleado y bonito y levemente desenfocado. Aplica un borde clásico de Polaroid, granulación suave y un enfoque ligeramente suave. Iluminación con flash frontal en una habitación oscura, sombras consistentes detrás de la persona. El resultado final debe ser natural, sin aspecto de montaje, con tonos de piel realistas. sin marco de foto, solo la fotografía
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorial - Mateo López</title>
+
+  <!-- Fuente amigable y cálida -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(to bottom right, #fffaf5, #fceee6);
+      color: #333;
+      line-height: 1.7;
+      font-size: 1.05rem;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header {
+      position: relative;
+      text-align: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.25)), url("fotorecuerdo1.png");
+      background-size: cover;
+      background-position: center;
+      padding: 4rem 1rem;
+      color: white;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+
+    header img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      margin-bottom: 1rem;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin: 0.3rem 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      font-weight: 500;
+      margin: 0.3rem 0;
+    }
+
+    nav {
+      background: #ffbfae;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      border-bottom: 3px solid #f2a193;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background: #fff;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      margin-bottom: 2rem;
+      border-radius: 20px;
+      box-shadow: 0px 5px 18px rgba(0,0,0,0.08);
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #ff7755;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    section p {
+      font-size: 1.05rem;
+      text-align: justify;
+      color: #444;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.4s, box-shadow 0.4s;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.07);
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .gallery video {
+      width: 100%;
+      max-width: 650px;
+      border-radius: 16px;
+      margin: auto;
+      display: block;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.2);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img, .modal video {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 14px;
+      box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.4rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ff9b85;
+    }
+
+    footer {
+      background: #ffbfae;
+      color: #fff;
+      text-align: center;
+      padding: 1.4rem;
+      font-size: 1rem;
+      margin-top: 2rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0px -3px 12px rgba(0,0,0,0.1);
+    }
+
+    #overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ff9b85, #ffc3a0);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    #overlay h2 {
+      margin-bottom: 0.8rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    #overlay p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    #overlay img {
+      width: 220px;
+      max-width: 80%;
+      margin-bottom: 1.5rem;
+    }
+
+    #overlay button {
+      background: #fff;
+      color: #ff7755;
+      font-weight: 700;
+      border: none;
+      border-radius: 40px;
+      padding: 14px 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0px 6px 12px rgba(0,0,0,0.25);
+      transition: all 0.3s ease;
+    }
+
+    #overlay button:hover {
+      background: #ffe3dc;
+      transform: scale(1.05);
+    }
+
+    /* Flecha volver arriba */
+    #backToTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(135deg, #ff7755, #ff9b85);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0px 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 1500;
+    }
+
+        /* 📜 Estilo mensajes */
+    .mensajes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mensaje {
+      background: #fff7f4;
+      border-left: 6px solid #ff7755;
+      padding: 1.2rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .mensaje:hover {
+      transform: translateY(-4px);
+    }
+
+    .mensaje p {
+      font-size: 1.05rem;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+      color: #444;
+    }
+
+    .mensaje span {
+      display: block;
+      text-align: right;
+      font-weight: 600;
+      color: #ff7755;
+    }
+
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    #backToTop:hover {
+      transform: scale(1.15);
+      box-shadow: 0px 8px 22px rgba(0,0,0,0.3);
+    }
+
+    /* animación sutil de "latido" */
+    #backToTop.show {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* 📱 Ajustes móviles */
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      header p { font-size: 1rem; }
+      nav { gap: 1rem; }
+      nav a { font-size: 0.95rem; }
+      section { padding: 2rem 1rem; }
+      section h2 { font-size: 1.3rem; }
+      section p { font-size: 1rem; }
+      #overlay h2 { font-size: 1.5rem; }
+      #overlay p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" playsinline>
+    <source src="fantasmas.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <div id="overlay" class="fade-in">
+    <img src="despedida_2png.png" alt="Persona despidiéndose">
+    <h2>Bienvenido al memorial de Mateo López</h2>
+    <p>Un espacio para recordar y honrar su vida</p>
+    <button id="enterBtn">Ingresar</button>
+  </div>
+
+  <header id="top" class="fade-in">
+    <img src="foto encabezado.png" alt="Foto de Mateo López">
+    <h1>En memoria de Mateo López</h1>
+    <p><strong>♠ 01/01/2004</strong> - <strong>01/01/2030 ♥</strong></p>
+    <p>“Tu vida fue un regalo, tu recuerdo será siempre un tesoro.”</p>
+  </header>
+
+  <nav class="fade-in">
+    <a href="#biografia">Biografía</a>
+    <a href="#familia">Familia</a>
+    <a href="#detalles">Detalles</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#videos">Videos</a>
+    <a href="#dedicatorias">Dedicatorias</a>
+  </nav>
+
+  <section id="biografia" class="fade-in">
+    <h2>Biografía</h2>
+    <p>
+      Mateo López fue un ser profundamente querido, recordado por su alegría, nobleza y el cariño que entregaba a todos los que lo rodeaban. 
+      Desde muy joven destacó por su generosidad y por la forma en que iluminaba con su sonrisa cualquier lugar al que llegaba. 
+      Sus valores, su bondad y la manera sincera en que compartía su tiempo y amor dejaron huellas imborrables en la vida de familiares, amigos y quienes tuvieron el privilegio de conocerlo. 
+      Su memoria permanece viva en cada recuerdo, en cada gesto y en la inspiración que nos dejó para vivir con amor, gratitud y esperanza.
+    </p>
+  </section>
+
+  <section id="familia" class="fade-in">
+    <h2>Familia</h2>
+    <p>
+      Esposo dedicado de María Fernández, con quien compartió una vida llena de amor, complicidad y sueños construidos en conjunto. 
+      Padre ejemplar que siempre entregó lo mejor de sí para guiar, apoyar y brindar un hogar lleno de valores y ternura. 
+      Hijo amoroso y hermano incondicional, Mateo supo mantener un lazo fuerte con su familia, siendo siempre fuente de unión y fortaleza. 
+      Su presencia dejó una huella imborrable en el corazón de sus seres queridos, quienes lo recordarán como el pilar que iluminó con cariño y sabiduría cada etapa de sus vidas.
+    </p>
+  </section>
+
+  <section id="detalles" class="fade-in">
+    <h2>Detalles</h2>
+    <p><strong>Funeraria:</strong> Los Olivos</p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.8643015730955!2d-75.572000!3d6.259000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4429ab12cd345f%3A0x9876543210abcdef!2sFuneraria%20Los%20Olivos%20Medell%C3%ADn!5e0!3m2!1ses!2sco!4v1696001234567!5m2!1ses!2sco"
+      width="100%" height="250" style="border:0; border-radius:12px; margin: 0.5rem 0;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p><a href="https://waze.com/ul?ll=6.2590,-75.5705&navigate=yes" target="_blank">Abrir en Waze 🚗</a></p>
+    <p><strong>Cementerio:</strong> Campos de Paz</p>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3977.186543210987!2d-75.590450!3d6.205030!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44290abcdef123%3A0x1234567890abcdef!2sCementerio%20Campos%20de%20Paz!5e0!3m2!1ses!2sco!4v1696001234568!5m2!1ses!2sco"
+      width="100%" height="250" style="border:0; border-radius:12px; margin: 0.5rem 0;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <p><a href="https://waze.com/ul?ll=6.20503,-75.59045&navigate=yes" target="_blank">Abrir en Waze 🚗</a></p>
+    <p><strong>Ceremonia:</strong> 05/01/2030 - 3:00 PM</p>
+  </section>
+
+  <section id="fotos" class="fade-in">
+    <h2>Fotos</h2>
+    <div class="gallery">
+      <img src="fotorecuerdo1.png" alt="Foto recuerdo">
+      <img src="fotorecuerdo2.png" alt="Foto recuerdo">
+      <img src="fotorecuerdo3.png" alt="Foto recuerdo">
+    </div>
+  </section>
+
+  <section id="videos" class="fade-in">
+    <h2>Videos conmemorativos</h2>
+    <div class="gallery">
+      <video controls>
+        <source src="video.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </div>
+  </section>
+
+    <section id="dedicatorias" class="fade-in">
+    <h2>Dedicatorias</h2>
+    <div class="mensajes-container">
+      <div class="mensaje">
+        <p>"Me llevo tus recuerdos en el corazón y dejo los míos contigo, para que siempre nos acompañen."</p>
+        <span>- Juan Manuel</span>
+      </div>
+      <div class="mensaje">
+        <p>"Tu luz nunca se apagará, siempre nos guiará en los momentos difíciles."</p>
+        <span>- Ana María</span>
+      </div>
+      <div class="mensaje">
+        <p>"Gracias por cada instante compartido, por cada sonrisa y enseñanza."</p>
+        <span>- Familia Gómez</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade-in">
+    <p>♠ Con cariño, tu familia y amigos ♥</p>
+  </footer>
+
+  <div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" src="" alt="">
+  </div>
+
+  <!-- Flecha volver arriba -->
+  <button id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑</button>
+
+    <script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const bgMusic = document.getElementById("bgMusic");
+    const enterBtn = document.getElementById("enterBtn");
+    const overlay = document.getElementById("overlay");
+    const backToTop = document.getElementById("backToTop");
+    bgMusic.volume = 0.3;
+
+    document.querySelectorAll(".gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "flex";
+        modalImg.src = img.src;
+      });
+    });
+
+    function closeModal() { modal.style.display = "none"; }
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    let scrolling = false;
+    let animationId = null;
+
+    function smoothScrollDown(duration = 20000) {
+      scrolling = true;
+      const start = 0;
+      const end = document.body.scrollHeight - window.innerHeight;
+      const startTime = performance.now();
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2*t*t : -1 + (4-2*t)*t;
+      }
+
+      function scrollStep(currentTime) {
+        if (!scrolling) return;
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeInOutQuad(progress);
+        window.scrollTo(0, start + (end - start) * eased);
+        if (progress < 1) animationId = requestAnimationFrame(scrollStep);
+      }
+
+      animationId = requestAnimationFrame(scrollStep);
+    }
+
+    function cancelScroll() {
+      scrolling = false;
+      if (animationId) cancelAnimationFrame(animationId);
+    }
+
+    // 🚀 Cancelar scroll cuando se da clic en el menú
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        cancelScroll();
+      });
+    });
+
+    window.addEventListener("wheel", cancelScroll, { passive: true });
+    window.addEventListener("touchstart", cancelScroll, { passive: true });
+    window.addEventListener("keydown", cancelScroll);
+
+    enterBtn.addEventListener("click", () => {
+      window.scrollTo(0, 0);
+      overlay.style.display = "none";
+      bgMusic.volume = 0.3;
+
+      // 🔊 Forzar reproducción segura
+      bgMusic.play().catch(err => {
+        console.log("Reproducción bloqueada, intentando desbloquear:", err);
+        // Mostrar un botón extra si no deja reproducir
+        const unlockBtn = document.createElement("button");
+        unlockBtn.textContent = "▶ Reproducir música";
+        unlockBtn.style.cssText = `
+          background:#ff7755;color:#fff;
+          font-weight:bold;padding:12px 24px;
+          border:none;border-radius:30px;
+          margin-top:15px;cursor:pointer;
+        `;
+        overlay.appendChild(unlockBtn);
+        unlockBtn.addEventListener("click", () => {
+          bgMusic.play();
+          unlockBtn.remove();
+        });
+      });
+
+      smoothScrollDown(60000);
+    });
+
+    document.querySelectorAll("video").forEach(video => {
+      video.addEventListener("play", () => bgMusic.pause());
+      video.addEventListener("pause", () => bgMusic.play());
+      video.addEventListener("ended", () => bgMusic.play());
+    });
+
+    // 🔇 Pausar música al salir de la pestaña
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        bgMusic.pause();
+      } else {
+        bgMusic.play();
+      }
+    });
+
+    // Mostrar flecha al hacer scroll
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add("show");
+      } else {
+        backToTop.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
